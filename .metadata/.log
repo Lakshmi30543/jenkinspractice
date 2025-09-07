@@ -9192,3 +9192,30 @@ java.util.concurrent.TimeoutException
 
 !ENTRY org.springframework.tooling.boot.ls 1 0 2025-09-07 20:54:54.005
 !MESSAGE Classpath changed for project: SpringBootCustomerProject
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2025-09-07 22:26:16.123
+!MESSAGE The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+
+!ENTRY org.springframework.tooling.boot.ls 1 0 2025-09-07 22:26:24.812
+!MESSAGE Classpath changed for project: SpringBootCustomerProject
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2025-09-07 22:26:27.261
+!MESSAGE The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+
+!ENTRY org.springframework.tooling.boot.ls 1 0 2025-09-07 22:26:30.923
+!MESSAGE Classpath changed for project: SpringBootCustomerProject
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2025-09-07 22:26:33.610
+!MESSAGE The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+
+!ENTRY org.springframework.tooling.boot.ls 1 0 2025-09-07 22:26:33.702
+!MESSAGE Classpath changed for project: SpringBootCustomerProject
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2025-09-07 22:26:34.881
+!MESSAGE The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2025-09-07 22:26:34.987
+!MESSAGE The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+
+!ENTRY org.springframework.tooling.boot.ls 1 0 2025-09-07 22:26:35.964
+!MESSAGE Classpath changed for project: SpringBootCustomerProject

@@ -77,7 +77,6 @@ INDEX VERSION 1.134+C:\Users\Administrator\OneDrive\Desktop\cicdpractice\JENKINS
 1306156313.index
 2134069642.index
 95568822.index
-3614325662.index
 3343402965.index
 3855948777.index
 2383223868.index

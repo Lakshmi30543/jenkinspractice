@@ -1,0 +1,5 @@
+package com.klef.customer.repository;
+
+public class CustomerRepository {
+
+}
