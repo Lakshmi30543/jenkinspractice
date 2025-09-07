@@ -1,0 +1,5 @@
+package com.klef.customer.service;
+
+public class CustomerService {
+
+}
