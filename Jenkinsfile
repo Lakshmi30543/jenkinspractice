@@ -1,59 +1,63 @@
 pipeline {
     agent any
 
-    tools {
-        maven "Maven_3_9_6"     // use the name you configured in Jenkins for Maven
-        nodejs "Node_20"        // use the NodeJS installation name from Jenkins
-    }
-
     stages {
-        stage('Checkout Code') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/your-username/jenkinsrepo.git'
-            }
-        }
 
-        stage('Build Backend') {
-            steps {
-                dir('SpringBootCustomerProject') {
-                    sh 'mvn clean install -DskipTests'
-                }
-            }
-        }
-
+        // ===== FRONTEND BUILD =====
         stage('Build Frontend') {
             steps {
                 dir('CUSTOMERAPI-REACT/customer-frontend') {
-                    sh 'npm install'
-                    sh 'npm run build'
+                    bat 'npm install'
+                    bat 'npm run build'
                 }
             }
         }
 
-        stage('Package App') {
+        // ===== FRONTEND DEPLOY =====
+        stage('Deploy Frontend to Tomcat') {
             steps {
-                sh 'echo "Packaging backend + frontend..."'
-                // example: copy frontend build into backend resources
-                sh 'cp -r CUSTOMERAPI-REACT/customer-frontend/dist/* SpringBootCustomerProject/src/main/resources/static/'
+                bat '''
+                if exist "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\webapps\\customerfrontend" (
+                    rmdir /S /Q "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\webapps\\customerfrontend"
+                )
+                mkdir "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\webapps\\customerfrontend"
+                xcopy /E /I /Y CUSTOMERAPI-REACT\\customer-frontend\\dist\\* "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\webapps\\customerfrontend"
+                '''
             }
         }
 
-        stage('Deploy') {
+        // ===== BACKEND BUILD =====
+        stage('Build Backend') {
             steps {
                 dir('SpringBootCustomerProject') {
-                    sh 'mvn spring-boot:run'
+                    bat 'mvn clean package'
                 }
             }
         }
+
+        // ===== BACKEND DEPLOY =====
+        stage('Deploy Backend to Tomcat') {
+            steps {
+                bat '''
+                if exist "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\webapps\\springbootcustomerapi.war" (
+                    del /Q "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\webapps\\springbootcustomerapi.war"
+                )
+                if exist "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\webapps\\springbootcustomerapi" (
+                    rmdir /S /Q "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\webapps\\springbootcustomerapi"
+                )
+                copy "SpringBootCustomerProject\\target\\*.war" "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\webapps\\springbootcustomerapi.war"
+                '''
+            }
+        }
+
     }
 
     post {
         success {
-            echo "✅ Build & Deployment Successful!"
+            echo 'Deployment Successful!'
         }
         failure {
-            echo "❌ Build Failed! Please check errors."
+            echo 'Pipeline Failed.'
         }
     }
 }
