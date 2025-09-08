@@ -7,7 +7,7 @@ const CustomerForm = ({ onAdd }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    fetch("http://localhost:8080/api/customers/add", {
+    fetch("http://localhost:2004/api/customers/add", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, phone }), // send phone

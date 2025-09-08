@@ -10,6 +10,7 @@ public class SpringBootCustomerProjectApplication extends SpringBootServletIniti
 
     public static void main(String[] args) {
         SpringApplication.run(SpringBootCustomerProjectApplication.class, args);
+        System.out.println("Helloooooo");
     }
 
     @Override
