@@ -15,7 +15,7 @@
     <groupId>com.klef.customer</groupId>
     <artifactId>SpringBootCustomerProject</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <packaging>war</packaging>   <!-- ✅ Now it builds a WAR -->
+    <packaging>war</packaging>
     <name>SpringBootCustomerProject</name>
     <description>Jenkins customer Full Stack Project</description>
 
@@ -58,7 +58,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Tomcat (provided, since external Tomcat is used) -->
+        <!-- Tomcat (provided, for external Tomcat) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-tomcat</artifactId>
@@ -81,6 +81,16 @@
                 <configuration>
                     <source>21</source>
                     <target>21</target>
+                </configuration>
+            </plugin>
+
+            <!-- Maven WAR Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.3.2</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
                 </configuration>
             </plugin>
         </plugins>
