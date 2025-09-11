@@ -1,6 +1,6 @@
 import React from "react";
 
-const CustomerTable = ({ customers }) => {
+const CustomerTable = ({ customers, onEdit, onDelete }) => {
   return (
     <table>
       <thead>
@@ -8,7 +8,8 @@ const CustomerTable = ({ customers }) => {
           <th>ID</th>
           <th>Name</th>
           <th>Email</th>
-          <th>Phone</th>  {/* new column */}
+          <th>Phone</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -17,7 +18,19 @@ const CustomerTable = ({ customers }) => {
             <td>{c.id}</td>
             <td>{c.name}</td>
             <td>{c.email}</td>
-            <td>{c.phone}</td>  {/* display phone */}
+            <td>{c.phone}</td>
+            <td>
+              <button onClick={() => onEdit(c)}>Edit</button>
+              <button
+                onClick={() => {
+                  if (window.confirm("Are you sure you want to delete this customer?")) {
+                    onDelete(c.id);
+                  }
+                }}
+              >
+                Delete
+              </button>
+            </td>
           </tr>
         ))}
       </tbody>
